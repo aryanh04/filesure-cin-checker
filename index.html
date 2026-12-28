@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIN &amp; LLPIN Checker — read any company number in plain words</title>
+<meta name="theme-color" content="#10233f">
+<meta name="description" content="Paste CINs and LLPINs, one per line. See if each is valid, what is wrong if not, and what each part means.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#checker">Skip to checker</a>
+<header class="top">
+  <div class="wrap">
+    <p class="brand">Company Number Checker</p>
+    <p class="tag">For CAs, lawyers and business owners</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">CIN and LLPIN checker</p>
+    <h1>Is this company number correct?<br>What does it actually say?</h1>
+    <p class="lede">Paste CINs and LLPINs below, <strong>one per line</strong>. You get a clear valid format / invalid answer for each, the exact problem if something is wrong, and a plain-words reading of every part.</p>
+    <div class="how">
+      <div><strong>CIN</strong><span>21 characters, for a company<br><code>U74900DL2014PTC270413</code></span></div>
+      <div><strong>LLPIN</strong><span>3 letters + 4 digits, for an LLP<br><code>AAA-1234</code></span></div>
+      <div><strong>What you get</strong><span>Valid format or exact error<br>Company/LLP, listed, state, year, type</span></div>
+    </div>
+  </section>
+
+  <section class="card checker" id="checker" aria-label="Checker">
+    <label for="input">CINs and LLPINs, one per line</label>
+    <textarea id="input" rows="7" spellcheck="false" autocomplete="off"
+      aria-describedby="lineHint" autocapitalize="characters" placeholder="U74900DL2014PTC270413&#10;AAA-1234&#10;L17110MH1973PLC019786"></textarea>
+    <p class="hint" id="lineHint">Lowercase and extra spaces are fine — we clean them up. Nothing you paste leaves your browser. “Valid format” means the number is built correctly; it is not proof the company or LLP exists or is active on MCA.</p>
+    <div class="actions">
+      <button id="check" class="primary" type="button">Check numbers</button>
+      <button id="examples" type="button">Try examples</button>
+      <button id="clear" type="button" class="ghost">Clear</button>
+    </div>
+    <p class="notice" id="notice" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="resultsSection" hidden aria-labelledby="resultsTitle">
+    <div class="results-head"><h2 id="resultsTitle">Results</h2><p>Core facts first. Extra detail is inside each card.</p></div>
+    <div class="summary card" id="summary" aria-live="polite"></div>
+    <div id="results"></div>
+    <details class="card extras"><summary>Extra: copy or download these results</summary>
+      <div class="actions">
+        <button id="copyCsv" type="button">Copy results (CSV)</button>
+        <button id="downloadCsv" type="button">Download CSV</button>
+        <button id="copySummary" type="button" class="ghost">Copy summary</button>
+      </div>
+    </details>
+  </section>
+
+  <details class="card explain"><summary><strong>How to read a CIN or LLPIN</strong></summary>
+    <h2>How to read a CIN</h2>
+    <p>A CIN is 21 characters in 6 parts. Example <code>U74900DL2014PTC270413</code>:</p>
+    <ol>
+      <li><strong>U</strong> — unlisted (L means listed)</li>
+      <li><strong>74900</strong> — industry code (NIC): other professional, scientific and technical activities</li>
+      <li><strong>DL</strong> — registered in Delhi</li>
+      <li><strong>2014</strong> — incorporated in 2014</li>
+      <li><strong>PTC</strong> — private limited company</li>
+      <li><strong>270413</strong> — registration number</li>
+    </ol>
+    <h2>How to read an LLPIN</h2>
+    <p>An LLPIN like <code>AAA-1234</code> is only a serial number for a limited liability partnership. Unlike a CIN, it does <strong>not</strong> encode state, year, listed status or type. To see those facts, look the LLPIN up in MCA master data.</p>
+    <p class="fine">Industry (NIC) meaning is shown as extra detail inside each result. This tool checks the <em>format</em> and decodes the parts. A well-formed number is not proof the company or LLP exists or is active — confirm on MCA / FileSure before relying on it.</p>
+  </details>
+</main>
+<footer class="wrap fine">Industry meanings: NIC-2008, National Statistics Office, MoSPI, Government of India.</footer>
+<script src="nic-data.js"></script>
+<script src="decoder.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
